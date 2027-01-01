@@ -346,29 +346,35 @@ function t(key) {
   return TRANSLATIONS[currentLang][key] ?? TRANSLATIONS.fr[key] ?? key;
 }
 
+function lookupTranslation(key) {
+  if (!key) return undefined;
+  return TRANSLATIONS[currentLang][key] ?? TRANSLATIONS.fr[key];
+}
+
 function applyLanguage(lang) {
   currentLang = lang === 'en' ? 'en' : 'fr';
   document.documentElement.lang = currentLang;
-  document.title = t('meta.title');
+  const title = lookupTranslation('meta.title');
+  if (title !== undefined) document.title = title;
 
   document.querySelectorAll('[data-i18n]').forEach((el) => {
-    const key = el.getAttribute('data-i18n');
-    if (key) el.textContent = t(key);
+    const val = lookupTranslation(el.getAttribute('data-i18n'));
+    if (val !== undefined) el.textContent = val;
   });
 
   document.querySelectorAll('[data-i18n-placeholder]').forEach((el) => {
-    const key = el.getAttribute('data-i18n-placeholder');
-    if (key) el.setAttribute('placeholder', t(key));
+    const val = lookupTranslation(el.getAttribute('data-i18n-placeholder'));
+    if (val !== undefined) el.setAttribute('placeholder', val);
   });
 
   document.querySelectorAll('[data-i18n-alt]').forEach((el) => {
-    const key = el.getAttribute('data-i18n-alt');
-    if (key) el.setAttribute('alt', t(key));
+    const val = lookupTranslation(el.getAttribute('data-i18n-alt'));
+    if (val !== undefined) el.setAttribute('alt', val);
   });
 
   document.querySelectorAll('[data-i18n-aria]').forEach((el) => {
-    const key = el.getAttribute('data-i18n-aria');
-    if (key) el.setAttribute('aria-label', t(key));
+    const val = lookupTranslation(el.getAttribute('data-i18n-aria'));
+    if (val !== undefined) el.setAttribute('aria-label', val);
   });
 
   // Update localized keyboard hints for movement keys.
