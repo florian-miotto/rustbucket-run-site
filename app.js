@@ -173,6 +173,7 @@ const TRANSLATIONS = {
     'footer.play': 'Jouer au jeu',
     'footer.support': 'FAQ & Aide',
     'footer.contact': 'Contact support',
+    'footer.moleops': 'MoleOps.eu — Minage Star Citizen',
     'lightbox.close': "Fermer l'image",
   },
   en: {
@@ -318,6 +319,7 @@ const TRANSLATIONS = {
     'footer.play': 'Play the Game',
     'footer.support': 'FAQ & Help',
     'footer.contact': 'Contact Support',
+    'footer.moleops': 'MoleOps.eu — Star Citizen Mining',
     'lightbox.close': 'Close image',
   },
 };
