@@ -1,0 +1,584 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Rustbucket Run — Présentation &amp; Support Officiel</title>
+    <meta
+      name="description"
+      content="Site officiel de présentation, guide des commandes et support joueur pour Rustbucket Run. Pillage d'épaves spatiales en solo ou en coop (2 à 4 pilotes)."
+    />
+    <meta name="theme-color" content="#0a0c16" />
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Rustbucket Run — Présentation &amp; Support Officiel" />
+    <meta
+      property="og:description"
+      content="Pillage d'épaves spatiales entre potes. Rafle le butin, évite les aliens… et ne finis pas en burger spatial."
+    />
+    <meta property="og:image" content="./assets/images/hero-menu.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Rustbucket Run — Présentation &amp; Support Officiel" />
+    <meta
+      name="twitter:description"
+      content="Pillage d'épaves spatiales entre potes. Rafle le butin, évite les aliens… et ne finis pas en burger spatial."
+    />
+    <meta name="twitter:image" content="./assets/images/hero-menu.jpg" />
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <link rel="stylesheet" href="./styles.css" />
+    <script src="./app.js" defer></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main" data-i18n="skip">Aller au contenu principal</a>
+
+    <header class="site-header">
+      <div class="container header-inner">
+        <a class="brand" href="#top" aria-label="Rustbucket Run">
+          <span class="brand-badge" aria-hidden="true">RB</span>
+          <span class="brand-text">
+            <span class="brand-title">RUSTBUCKET <span class="accent">RUN</span></span>
+            <span class="brand-sub" data-i18n="brand.sub">Site officiel &amp; Support</span>
+          </span>
+        </a>
+
+        <button
+          class="nav-toggle"
+          type="button"
+          aria-expanded="false"
+          aria-controls="primary-nav"
+          data-i18n-aria="nav.toggle"
+          aria-label="Ouvrir le menu de navigation"
+        >
+          <span class="nav-toggle-bar" aria-hidden="true"></span>
+          <span class="nav-toggle-bar" aria-hidden="true"></span>
+          <span class="nav-toggle-bar" aria-hidden="true"></span>
+        </button>
+
+        <nav id="primary-nav" class="primary-nav" aria-label="Navigation principale">
+          <ul class="nav-list">
+            <li><a href="#presentation" data-i18n="nav.presentation">Le jeu</a></li>
+            <li><a href="#screenshots" data-i18n="nav.screenshots">Captures</a></li>
+            <li><a href="#controls" data-i18n="nav.controls">Commandes</a></li>
+            <li><a href="#support" data-i18n="nav.support">FAQ</a></li>
+            <li><a href="#contact" data-i18n="nav.contact">Contact</a></li>
+          </ul>
+          <div class="nav-actions">
+            <div class="lang-switch" role="group" aria-label="Langue / Language">
+              <button type="button" class="lang-btn" data-lang="fr" aria-pressed="true">FR</button>
+              <button type="button" class="lang-btn" data-lang="en" aria-pressed="false">EN</button>
+            </div>
+            <a
+              class="btn btn-primary btn-sm"
+              href="https://rustbucket-run.tesana.com/?src=share"
+              target="_blank"
+              rel="noopener noreferrer"
+              data-i18n="nav.play"
+            >
+              Jouer
+            </a>
+          </div>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main">
+      <!-- HERO -->
+      <section id="top" class="hero">
+        <div class="container hero-grid">
+          <div class="hero-copy">
+            <p class="eyebrow">
+              <span class="status-dot" aria-hidden="true"></span>
+              <span data-i18n="hero.eyebrow">RUSTBUCKET MK-IV • SUPPORT &amp; AIDE STEAM</span>
+            </p>
+            <h1 class="hero-title">RUSTBUCKET <span class="accent">RUN</span></h1>
+            <p class="hero-lead" data-i18n="hero.tagline">
+              Pillage d'épaves spatiales entre potes. Rafle le butin, évite les aliens… et ne finis pas en burger spatial.
+            </p>
+
+            <ul class="badge-row" aria-label="Points forts">
+              <li class="pill pill-cyan" data-i18n="hero.badge1">Solo &amp; Coop 2–4 pilotes</li>
+              <li class="pill pill-amber" data-i18n="hero.badge2">Escouades privées par code</li>
+              <li class="pill pill-green" data-i18n="hero.badge3">Support officiel Steam</li>
+            </ul>
+
+            <div class="hero-cta">
+              <a
+                class="btn btn-primary"
+                href="https://rustbucket-run.tesana.com/?src=share"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <span data-i18n="hero.ctaPlay">Jouer maintenant</span>
+                <span aria-hidden="true">→</span>
+              </a>
+              <a class="btn btn-secondary" href="#support" data-i18n="hero.ctaSupport">
+                Support &amp; Aide
+              </a>
+            </div>
+          </div>
+
+          <figure class="hero-media">
+            <div class="frame hazard-top">
+              <img
+                src="./assets/images/hero-menu.jpg"
+                alt="Menu principal de Rustbucket Run affichant le vaisseau Rustbucket MK-IV en orbite ainsi que les modes Solo, Escouade en ligne et Escouade privée."
+                data-i18n-alt="alt.hero"
+                width="1280"
+                height="720"
+                fetchpriority="high"
+                decoding="async"
+              />
+            </div>
+            <figcaption class="hero-caption">
+              <span class="mono-tag">MK-IV</span>
+              <span data-i18n="hero.caption">Menu principal — Solo, Escouade en ligne ou privée avec code</span>
+            </figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <!-- PRESENTATION -->
+      <section id="presentation" class="section">
+        <div class="container">
+          <div class="section-head">
+            <p class="section-kicker" data-i18n="pres.kicker">PRÉSENTATION DU JEU</p>
+            <h2 data-i18n="pres.title">Pille, survis, rembourse ton vaisseau</h2>
+            <p class="section-desc" data-i18n="pres.desc">
+              Embarque à bord du Rustbucket MK-IV pour explorer des épaves hostiles, remplir ton sac à dos et revenir au SAS en un seul morceau.
+            </p>
+          </div>
+
+          <div class="cards-grid">
+            <article class="card card-cyan">
+              <div class="card-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
+                  <circle cx="9" cy="7" r="4" />
+                  <path d="M22 21v-2a4 4 0 0 0-3-3.87" />
+                  <path d="M16 3.13a4 4 0 0 1 0 7.75" />
+                </svg>
+              </div>
+              <h3 data-i18n="feat1.title">Solo &amp; Coop 2–4 pilotes</h3>
+              <p data-i18n="feat1.desc">
+                Pars en solo selon tes règles, rejoins une escouade en ligne au hasard ou crée une escouade privée avec un code à partager entre amis.
+              </p>
+            </article>
+
+            <article class="card card-amber">
+              <div class="card-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z" />
+                  <path d="m3.3 7 8.7 5 8.7-5" />
+                  <path d="M12 22V12" />
+                </svg>
+              </div>
+              <h3 data-i18n="feat2.title">Pillage d'épaves &amp; Extraction</h3>
+              <p data-i18n="feat2.desc">
+                Explore des épaves comme « Le Paquebot Fantôme », rafle les caisses dans ton sac à dos et retourne au SAS pour sécuriser le butin et rembourser le prêt du vaisseau de 20 000 ¢.
+              </p>
+            </article>
+
+            <article class="card card-green">
+              <div class="card-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 2 2 7l10 5 10-5-10-5Z" />
+                  <path d="m2 17 10 5 10-5" />
+                  <path d="m2 12 10 5 10-5" />
+                </svg>
+              </div>
+              <h3 data-i18n="feat3.title">Survie, Gadgets &amp; Aliens</h3>
+              <p data-i18n="feat3.desc">
+                Échappe aux créatures grâce à ton jetpack, ralentis-les avec du Slime, de la Super-colle ou du Méga-slime, et reste en vie avec tes trousses de soins (H) et boissons énergisantes (T).
+              </p>
+            </article>
+
+            <article class="card card-amber">
+              <div class="card-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z" />
+                </svg>
+              </div>
+              <h3 data-i18n="feat4.title">Pilotes &amp; Hangar</h3>
+              <p data-i18n="feat4.desc">
+                Choisis ton pilote — comme Rick (Vitesse, Résistance, Chance) — puis passe chez Mama Rouille (Repairs &amp; Refits) pour personnaliser looks, chapeaux et peintures.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- SCREENSHOTS -->
+      <section id="screenshots" class="section section-alt">
+        <div class="container">
+          <div class="section-head">
+            <p class="section-kicker" data-i18n="shots.kicker">APERÇU VISUEL</p>
+            <h2 data-i18n="shots.title">Captures d'écran du jeu</h2>
+            <p class="section-desc" data-i18n="shots.desc">
+              Clique sur n'importe quelle capture pour l'agrandir.
+            </p>
+          </div>
+
+          <div class="gallery-grid">
+            <figure class="gallery-item">
+              <button type="button" class="gallery-btn" data-shot="hero">
+                <img
+                  src="./assets/images/hero-menu.jpg"
+                  alt="Menu principal de Rustbucket Run affichant le vaisseau Rustbucket MK-IV en orbite ainsi que les modes Solo, Escouade en ligne et Escouade privée."
+                  data-i18n-alt="alt.hero"
+                  width="1280"
+                  height="720"
+                  loading="lazy"
+                  decoding="async"
+                />
+                <span class="gallery-zoom" aria-hidden="true">⤢</span>
+              </button>
+              <figcaption data-i18n="shots.cap1">Menu principal — Modes Solo, En ligne &amp; Escouade privée</figcaption>
+            </figure>
+
+            <figure class="gallery-item">
+              <button type="button" class="gallery-btn" data-shot="gameplay">
+                <img
+                  src="./assets/images/gameplay-ship.jpg"
+                  alt="Exploration de l'épave Le Paquebot Fantôme avec un astronaute coiffé d'un cône, des caisses de butin et un alien rôdant près d'une porte."
+                  data-i18n-alt="alt.gameplay"
+                  width="1280"
+                  height="720"
+                  loading="lazy"
+                  decoding="async"
+                />
+                <span class="gallery-zoom" aria-hidden="true">⤢</span>
+              </button>
+              <figcaption data-i18n="shots.cap2">Le Paquebot Fantôme — Butin, jetpack, slime et aliens</figcaption>
+            </figure>
+
+            <figure class="gallery-item">
+              <button type="button" class="gallery-btn" data-shot="pilot">
+                <img
+                  src="./assets/images/pilot-rick.jpg"
+                  alt="Écran de sélection du pilote Rick montrant ses statistiques : Vitesse -3 %, Résistance 124 PV et Chance 12 %."
+                  data-i18n-alt="alt.pilot"
+                  width="1280"
+                  height="720"
+                  loading="lazy"
+                  decoding="async"
+                />
+                <span class="gallery-zoom" aria-hidden="true">⤢</span>
+              </button>
+              <figcaption data-i18n="shots.cap3">Sélection du pilote — Rick et ses statistiques</figcaption>
+            </figure>
+
+            <figure class="gallery-item">
+              <button type="button" class="gallery-btn" data-shot="hangar">
+                <img
+                  src="./assets/images/hub-hangar.jpg"
+                  alt="Hangar principal avec la cantine fermée et la boutique Mama Rouille Repairs & Refits pour personnaliser son équipement."
+                  data-i18n-alt="alt.hangar"
+                  width="1280"
+                  height="720"
+                  loading="lazy"
+                  decoding="async"
+                />
+                <span class="gallery-zoom" aria-hidden="true">⤢</span>
+              </button>
+              <figcaption data-i18n="shots.cap4">Le hangar — Cantine fermée &amp; boutique Mama Rouille</figcaption>
+            </figure>
+          </div>
+        </div>
+      </section>
+
+      <!-- CONTROLS -->
+      <section id="controls" class="section">
+        <div class="container">
+          <div class="section-head">
+            <p class="section-kicker" data-i18n="ctrl.kicker">GUIDE RAPIDE</p>
+            <h2 data-i18n="ctrl.title">Commandes clavier &amp; souris</h2>
+            <p class="section-desc" data-i18n="ctrl.desc">
+              Toutes les touches peuvent être consultées et ajustées en jeu via le menu Options (TAB).
+            </p>
+          </div>
+
+          <div class="controls-grid">
+            <div class="control-panel">
+              <h3 class="control-title" data-i18n="ctrl.group1">Déplacement</h3>
+              <dl class="key-list">
+                <div class="key-row">
+                  <dt id="ctrl-move-keys"><kbd>Z</kbd><kbd>Q</kbd><kbd>S</kbd><kbd>D</kbd></dt>
+                  <dd data-i18n="ctrl.move.label">Marcher</dd>
+                </div>
+                <div class="key-row">
+                  <dt><kbd data-i18n="ctrl.sprint.key">MAJ</kbd></dt>
+                  <dd data-i18n="ctrl.sprint.label">Courir</dd>
+                </div>
+                <div class="key-row">
+                  <dt><kbd data-i18n="ctrl.jump.key">ESPACE</kbd></dt>
+                  <dd data-i18n="ctrl.jump.label">Sauter</dd>
+                </div>
+                <div class="key-row">
+                  <dt><kbd data-i18n="ctrl.mouse.key">Souris</kbd></dt>
+                  <dd data-i18n="ctrl.mouse.label">Caméra</dd>
+                </div>
+              </dl>
+            </div>
+
+            <div class="control-panel">
+              <h3 class="control-title" data-i18n="ctrl.group2">Actions &amp; Survie</h3>
+              <dl class="key-list">
+                <div class="key-row">
+                  <dt><kbd>E</kbd></dt>
+                  <dd data-i18n="ctrl.interact.label">Interagir / ramasser</dd>
+                </div>
+                <div class="key-row">
+                  <dt><kbd>H</kbd></dt>
+                  <dd data-i18n="ctrl.medkit.label">Trousse de soins</dd>
+                </div>
+                <div class="key-row">
+                  <dt><kbd>T</kbd></dt>
+                  <dd data-i18n="ctrl.drink.label">Boisson énergisante</dd>
+                </div>
+              </dl>
+            </div>
+
+            <div class="control-panel">
+              <h3 class="control-title" data-i18n="ctrl.group3">Escouade &amp; Menus</h3>
+              <dl class="key-list">
+                <div class="key-row">
+                  <dt><kbd>1–5</kbd></dt>
+                  <dd data-i18n="ctrl.msg.label">Messages rapides</dd>
+                </div>
+                <div class="key-row">
+                  <dt><kbd>N</kbd> <kbd>V</kbd> <kbd>B</kbd></dt>
+                  <dd data-i18n="ctrl.emotes.label">Hourra / Danse / Salut militaire</dd>
+                </div>
+                <div class="key-row">
+                  <dt><kbd>J</kbd> <kbd>L</kbd></dt>
+                  <dd data-i18n="ctrl.social.label">Succès / Classement</dd>
+                </div>
+                <div class="key-row">
+                  <dt><kbd>TAB</kbd></dt>
+                  <dd data-i18n="ctrl.options.label">Options — toutes les commandes</dd>
+                </div>
+              </dl>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SUPPORT & FAQ -->
+      <section id="support" class="section section-alt">
+        <div class="container narrow">
+          <div class="section-head">
+            <p class="section-kicker" data-i18n="faq.kicker">AIDE &amp; DÉPANNAGE</p>
+            <h2 data-i18n="faq.title">Questions fréquentes (FAQ)</h2>
+            <p class="section-desc" data-i18n="faq.desc">
+              Des réponses rapides aux problèmes courants avant de contacter le support.
+            </p>
+          </div>
+
+          <div class="faq-list">
+            <details name="faq" open>
+              <summary data-i18n="faq.q1">Comment jouer en coopération avec mes amis ?</summary>
+              <div class="faq-body">
+                <p data-i18n="faq.a1">
+                  Depuis le menu principal, clique sur « Créer une escouade privée » pour obtenir un code unique. Partage ce code avec jusqu'à 3 amis : ils n'ont plus qu'à le saisir dans « Rejoindre avec un code » puis cliquer sur « Rejoindre ». Vous pouvez aussi lancer une « Escouade en ligne » pour jouer avec des pilotes au hasard.
+                </p>
+              </div>
+            </details>
+
+            <details name="faq">
+              <summary data-i18n="faq.q2">Le jeu est lent, saccade ou affiche un écran noir (WebGL)</summary>
+              <div class="faq-body">
+                <p data-i18n="faq.a2">
+                  Vérifie que l'accélération matérielle (graphique) est activée dans les paramètres de ton navigateur, mets à jour ton navigateur et tes pilotes GPU, puis ferme les onglets gourmands en arrière-plan. Tu peux aussi ouvrir les Options (TAB) en jeu pour ajuster les réglages.
+                </p>
+              </div>
+            </details>
+
+            <details name="faq">
+              <summary data-i18n="faq.q3">Je n'arrive pas à rejoindre une escouade multijoueur</summary>
+              <div class="faq-body">
+                <p data-i18n="faq.a3">
+                  Assure-toi que le code d'escouade est saisi exactement tel quel (sans espace en trop) et que la partie n'est pas déjà pleine (4 pilotes max). Si le problème persiste, rafraîchis la page et vérifie qu'un pare-feu ou VPN ne bloque pas les connexions WebSocket.
+                </p>
+              </div>
+            </details>
+
+            <details name="faq">
+              <summary data-i18n="faq.q4">Mon clavier est en AZERTY / QWERTY, puis-je adapter les touches ?</summary>
+              <div class="faq-body">
+                <p data-i18n="faq.a4">
+                  Oui. Par défaut, le jeu utilise Z Q S D en français (W A S D sur la disposition anglaise). Appuie sur TAB à tout moment pour ouvrir le panneau Options et consulter ou modifier toutes les commandes.
+                </p>
+              </div>
+            </details>
+
+            <details name="faq">
+              <summary data-i18n="faq.q5">Comment signaler un bug efficacement ?</summary>
+              <div class="faq-body">
+                <p data-i18n="faq.a5">
+                  Indique la catégorie du souci, la version de ton système / navigateur (ou client Steam), les étapes exactes pour reproduire le bug, et si le problème arrive en solo ou en escouade. Si possible, joins une capture d'écran ou le message d'erreur affiché.
+                </p>
+              </div>
+            </details>
+
+            <details name="faq">
+              <summary data-i18n="faq.q6">Confidentialité et données personnelles</summary>
+              <div class="faq-body">
+                <p data-i18n="faq.a6">
+                  Ce site de présentation et de support n'utilise aucun cookie publicitaire ni outil de pistage. Votre préférence de langue est simplement mémorisée localement dans votre navigateur. Les e-mails envoyés au support servent uniquement à répondre à votre demande d'assistance.
+                </p>
+              </div>
+            </details>
+          </div>
+        </div>
+      </section>
+
+      <!-- CONTACT -->
+      <section id="contact" class="section">
+        <div class="container">
+          <div class="section-head">
+            <p class="section-kicker" data-i18n="contact.kicker">ASSISTANCE JOUEURS</p>
+            <h2 data-i18n="contact.title">Contacter le support</h2>
+            <p class="section-desc" data-i18n="contact.desc">
+              Tu as trouvé un bug, un souci de connexion ou une question liée à Steam ? Écris-nous directement ou prépare un rapport ci-dessous.
+            </p>
+          </div>
+
+          <div class="contact-grid">
+            <aside class="contact-info">
+              <div class="info-card">
+                <h3 data-i18n="contact.directTitle">E-mail de support officiel</h3>
+                <p data-i18n="contact.directDesc">
+                  Réponse par e-mail pour toute demande technique, bug ou retour joueur.
+                </p>
+                <a class="email-link" id="direct-email-link" href="mailto:support@tesana.com">
+                  support@tesana.com
+                </a>
+                <p class="response-note" data-i18n="contact.directNote">
+                  Astuce : si aucun client e-mail n'est configuré sur ton PC, utilise le bouton « Copier le rapport » dans le formulaire.
+                </p>
+              </div>
+
+              <div class="info-card info-card-accent">
+                <h3 data-i18n="contact.checklistTitle">À inclure dans ton message</h3>
+                <ul class="check-list">
+                  <li data-i18n="contact.check1">Mode de jeu (Solo, En ligne ou Escouade privée)</li>
+                  <li data-i18n="contact.check2">Système d'exploitation et navigateur / client</li>
+                  <li data-i18n="contact.check3">Étapes précises pour reproduire le problème</li>
+                </ul>
+              </div>
+            </aside>
+
+            <form id="support-form" class="support-form" novalidate>
+              <div class="form-row">
+                <div class="field">
+                  <label for="support-category" data-i18n="form.category">Catégorie</label>
+                  <select id="support-category" name="category">
+                    <option value="bug" data-i18n="form.cat.bug">Bug / Erreur en jeu</option>
+                    <option value="multiplayer" data-i18n="form.cat.multiplayer">Multijoueur / Escouade</option>
+                    <option value="performance" data-i18n="form.cat.performance">Performances / Affichage</option>
+                    <option value="steam" data-i18n="form.cat.steam">Compte &amp; Steam</option>
+                    <option value="other" data-i18n="form.cat.other">Autre demande</option>
+                  </select>
+                </div>
+
+                <div class="field">
+                  <label for="support-platform" data-i18n="form.platform">Système / Navigateur</label>
+                  <input
+                    id="support-platform"
+                    name="platform"
+                    type="text"
+                    placeholder="Ex. Windows 11, Chrome 130"
+                    data-i18n-placeholder="form.platform.ph"
+                  />
+                </div>
+              </div>
+
+              <div class="field">
+                <label for="support-subject" data-i18n="form.subject">Objet</label>
+                <input
+                  id="support-subject"
+                  name="subject"
+                  type="text"
+                  required
+                  placeholder="Résumé rapide du problème"
+                  data-i18n-placeholder="form.subject.ph"
+                />
+              </div>
+
+              <div class="field">
+                <label for="support-message" data-i18n="form.message">Description</label>
+                <textarea
+                  id="support-message"
+                  name="message"
+                  rows="5"
+                  required
+                  placeholder="Décris ce qui s'est passé et comment reproduire le souci…"
+                  data-i18n-placeholder="form.message.ph"
+                ></textarea>
+              </div>
+
+              <div class="form-actions">
+                <button type="submit" class="btn btn-primary" data-i18n="form.sendEmail">
+                  Ouvrir mon client e-mail
+                </button>
+                <button type="button" id="copy-report-btn" class="btn btn-secondary" data-i18n="form.copy">
+                  Copier le rapport
+                </button>
+              </div>
+
+              <p id="form-feedback" class="form-feedback" role="status" aria-live="polite"></p>
+            </form>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <div class="footer-brand">
+          <span class="brand-title">RUSTBUCKET <span class="accent">RUN</span></span>
+          <p class="footer-note" data-i18n="footer.copy">© 2027 Rustbucket Run. Tous droits réservés.</p>
+        </div>
+
+        <nav class="footer-links" aria-label="Liens de pied de page">
+          <a
+            href="https://rustbucket-run.tesana.com/?src=share"
+            target="_blank"
+            rel="noopener noreferrer"
+            data-i18n="footer.play"
+          >
+            Jouer au jeu
+          </a>
+          <a href="#support" data-i18n="footer.support">FAQ &amp; Aide</a>
+          <a href="#contact" data-i18n="footer.contact">Contact support</a>
+        </nav>
+      </div>
+    </footer>
+
+    <!-- Lightbox modal -->
+    <dialog id="lightbox" class="lightbox" closedby="any" aria-labelledby="lightbox-caption">
+      <div class="lightbox-inner">
+        <button
+          type="button"
+          class="lightbox-close"
+          id="lightbox-close"
+          data-i18n-aria="lightbox.close"
+          aria-label="Fermer l'image"
+        >
+          ✕
+        </button>
+        <img id="lightbox-img" src="" alt="" />
+        <p id="lightbox-caption" class="lightbox-caption"></p>
+      </div>
+    </dialog>
+  </body>
+</html>
