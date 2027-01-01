@@ -1,7 +1,7 @@
 'use strict';
 
-// Change this single constant to update the official support email everywhere.
-const SUPPORT_EMAIL = 'support@tesana.com';
+const WEB3FORMS_ENDPOINT = 'https://api.web3forms.com/submit';
+const WEB3FORMS_ACCESS_KEY = '5d18e203-bd69-4a6c-9abf-72db767e2417';
 
 const LANG_STORAGE_KEY = 'rustbucket_site_lang';
 
@@ -127,22 +127,25 @@ const TRANSLATIONS = {
       "Indique la catégorie du souci, la version de ton système / navigateur (ou client Steam), les étapes exactes pour reproduire le bug, et si le problème arrive en solo ou en escouade. Si possible, joins une capture d'écran ou le message d'erreur affiché.",
     'faq.q6': 'Confidentialité et données personnelles',
     'faq.a6':
-      "Ce site de présentation et de support n'utilise aucun cookie publicitaire ni outil de pistage. Votre préférence de langue est simplement mémorisée localement dans votre navigateur. Les e-mails envoyés au support servent uniquement à répondre à votre demande d'assistance.",
+      "Ce site de présentation et de support n'utilise aucun cookie publicitaire ni outil de pistage. Votre préférence de langue est mémorisée localement dans votre navigateur. Les messages envoyés via le formulaire de contact sont transmis de manière sécurisée via Web3Forms et servent uniquement à répondre à votre demande d'assistance.",
 
     'contact.kicker': 'ASSISTANCE JOUEURS',
     'contact.title': 'Contacter le support',
     'contact.desc':
-      'Tu as trouvé un bug, un souci de connexion ou une question liée à Steam ? Écris-nous directement ou prépare un rapport ci-dessous.',
-    'contact.directTitle': 'E-mail de support officiel',
+      'Tu as trouvé un bug, un souci de connexion ou une question liée à Steam ? Envoie-nous un message directement via le formulaire ci-dessous.',
+    'contact.directTitle': 'Support sécurisé',
     'contact.directDesc':
-      'Réponse par e-mail pour toute demande technique, bug ou retour joueur.',
+      "Les messages envoyés via ce formulaire sont transmis directement à l'équipe de développement sans exposer d'adresse e-mail publiquement.",
+    'contact.badge': 'Envoi direct • Anti-spam actif',
     'contact.directNote':
-      "Astuce : si aucun client e-mail n'est configuré sur ton PC, utilise le bouton « Copier le rapport » dans le formulaire.",
+      'Indique bien ton adresse e-mail dans le formulaire pour que nous puissions te répondre.',
     'contact.checklistTitle': 'À inclure dans ton message',
     'contact.check1': 'Mode de jeu (Solo, En ligne ou Escouade privée)',
     'contact.check2': "Système d'exploitation et navigateur / client",
     'contact.check3': 'Étapes précises pour reproduire le problème',
 
+    'form.email': 'Ton adresse e-mail',
+    'form.email.ph': 'nom@exemple.com',
     'form.category': 'Catégorie',
     'form.cat.bug': 'Bug / Erreur en jeu',
     'form.cat.multiplayer': 'Multijoueur / Escouade',
@@ -155,14 +158,16 @@ const TRANSLATIONS = {
     'form.subject.ph': 'Résumé rapide du problème',
     'form.message': 'Description',
     'form.message.ph': "Décris ce qui s'est passé et comment reproduire le souci…",
-    'form.sendEmail': 'Ouvrir mon client e-mail',
-    'form.copy': 'Copier le rapport',
+    'form.submit': 'Envoyer le message',
+    'form.sending': 'Envoi en cours…',
 
-    'feedback.missing': "Merci de renseigner au moins l'objet et la description.",
-    'feedback.mailto': "Ouverture de ton client e-mail avec le rapport prérempli…",
-    'feedback.copied': 'Rapport copié dans le presse-papiers. Colle-le dans un e-mail vers {email}.',
-    'feedback.copyFail':
-      'Impossible de copier automatiquement. Envoie ton message directement à {email}.',
+    'feedback.missing': "Merci de renseigner ton e-mail, l'objet et la description.",
+    'feedback.invalidEmail': 'Merci de saisir une adresse e-mail valide.',
+    'feedback.sending': 'Envoi de ton message au support…',
+    'feedback.sent':
+      'Merci ! Ton message a bien été envoyé au support. Nous te répondrons à ton adresse e-mail.',
+    'feedback.error':
+      "L'envoi a échoué pour le moment. Vérifie ta connexion et réessaie dans quelques instants.",
 
     'footer.copy': '© 2027 Rustbucket Run. Tous droits réservés.',
     'footer.play': 'Jouer au jeu',
@@ -267,22 +272,25 @@ const TRANSLATIONS = {
       'Include the issue category, your OS and browser (or Steam client) version, exact steps to reproduce the bug, and whether it happens in solo or co-op. Screenshots or error messages are always helpful.',
     'faq.q6': 'Privacy & Personal Data',
     'faq.a6':
-      'This presentation and support site uses no advertising cookies or tracking tools. Your language preference is stored locally in your browser only. Emails sent to support are used solely to answer your help request.',
+      'This presentation and support site uses no advertising cookies or tracking tools. Your language preference is stored locally in your browser. Messages sent through the contact form are forwarded securely via Web3Forms solely to answer your support request.',
 
     'contact.kicker': 'PLAYER ASSISTANCE',
     'contact.title': 'Contact Support',
     'contact.desc':
-      'Found a bug, connection problem, or Steam-related question? Email us directly or prepare a report below.',
-    'contact.directTitle': 'Official Support Email',
+      'Found a bug, connection problem, or Steam-related question? Send us a message directly using the form below.',
+    'contact.directTitle': 'Secure Support',
     'contact.directDesc':
-      'Email support for technical issues, bug reports, or player feedback.',
+      'Messages submitted here are delivered directly to the development team without exposing an email address publicly.',
+    'contact.badge': 'Direct delivery • Spam protection active',
     'contact.directNote':
-      'Tip: if no email app is configured on your device, use the "Copy report" button in the form.',
+      'Make sure to include your email address in the form so we can reply to you.',
     'contact.checklistTitle': 'What to include in your message',
     'contact.check1': 'Game mode (Solo, Online Squad, or Private Squad)',
     'contact.check2': 'Operating system and browser / client version',
     'contact.check3': 'Clear steps to reproduce the issue',
 
+    'form.email': 'Your email address',
+    'form.email.ph': 'name@example.com',
     'form.category': 'Category',
     'form.cat.bug': 'Bug / In-game error',
     'form.cat.multiplayer': 'Multiplayer / Squad',
@@ -295,13 +303,16 @@ const TRANSLATIONS = {
     'form.subject.ph': 'Short summary of the issue',
     'form.message': 'Description',
     'form.message.ph': 'Describe what happened and how to reproduce the issue…',
-    'form.sendEmail': 'Open Email Client',
-    'form.copy': 'Copy Report',
+    'form.submit': 'Send Message',
+    'form.sending': 'Sending…',
 
-    'feedback.missing': 'Please fill in at least the subject and description.',
-    'feedback.mailto': 'Opening your email client with the pre-filled report…',
-    'feedback.copied': 'Report copied to clipboard. Paste it into an email to {email}.',
-    'feedback.copyFail': 'Could not copy automatically. Please email {email} directly.',
+    'feedback.missing': 'Please fill in your email, subject, and description.',
+    'feedback.invalidEmail': 'Please enter a valid email address.',
+    'feedback.sending': 'Sending your message to support…',
+    'feedback.sent':
+      'Thank you! Your message has been sent to support. We will reply to your email address.',
+    'feedback.error':
+      'Sending failed right now. Please check your connection and try again shortly.',
 
     'footer.copy': '© 2027 Rustbucket Run. All rights reserved.',
     'footer.play': 'Play the Game',
@@ -376,14 +387,6 @@ function applyLanguage(lang) {
   setStoredLang(currentLang);
 }
 
-function initSupportEmailLink() {
-  const emailLink = document.getElementById('direct-email-link');
-  if (emailLink) {
-    emailLink.href = `mailto:${SUPPORT_EMAIL}`;
-    emailLink.textContent = SUPPORT_EMAIL;
-  }
-}
-
 function initNavToggle() {
   const toggle = document.querySelector('.nav-toggle');
   const nav = document.getElementById('primary-nav');
@@ -443,33 +446,6 @@ function initLightbox() {
   }
 }
 
-function buildSupportReport() {
-  const categorySelect = document.getElementById('support-category');
-  const platformInput = document.getElementById('support-platform');
-  const subjectInput = document.getElementById('support-subject');
-  const messageInput = document.getElementById('support-message');
-
-  const categoryLabel =
-    categorySelect && categorySelect.selectedOptions.length > 0
-      ? categorySelect.selectedOptions[0].textContent.trim()
-      : '';
-  const platform = platformInput ? platformInput.value.trim() : '';
-  const subject = subjectInput ? subjectInput.value.trim() : '';
-  const message = messageInput ? messageInput.value.trim() : '';
-
-  const fullSubject = `[Rustbucket Run] [${categoryLabel}] ${subject}`;
-  const bodyLines = [
-    `Game: Rustbucket Run (https://rustbucket-run.tesana.com/?src=share)`,
-    `Category: ${categoryLabel}`,
-    `Platform / Browser: ${platform || '-'}`,
-    `Language: ${currentLang.toUpperCase()}`,
-    '',
-    message,
-  ];
-
-  return { subject, message, fullSubject, body: bodyLines.join('\n') };
-}
-
 function setFeedback(text, type) {
   const feedback = document.getElementById('form-feedback');
   if (!feedback) return;
@@ -481,43 +457,82 @@ function setFeedback(text, type) {
 
 function initSupportForm() {
   const form = document.getElementById('support-form');
-  const copyBtn = document.getElementById('copy-report-btn');
-  if (!form || !copyBtn) return;
+  const submitBtn = document.getElementById('submit-btn');
+  const emailInput = document.getElementById('support-email');
+  const categorySelect = document.getElementById('support-category');
+  const platformInput = document.getElementById('support-platform');
+  const subjectInput = document.getElementById('support-subject');
+  const messageInput = document.getElementById('support-message');
+  if (!form || !submitBtn || !emailInput || !subjectInput || !messageInput) return;
 
-  form.addEventListener('submit', (event) => {
+  form.addEventListener('submit', async (event) => {
     event.preventDefault();
-    const report = buildSupportReport();
-    if (!report.subject || !report.message) {
+
+    const email = emailInput.value.trim();
+    const subject = subjectInput.value.trim();
+    const message = messageInput.value.trim();
+    const platform = platformInput ? platformInput.value.trim() : '';
+    const categoryLabel =
+      categorySelect && categorySelect.selectedOptions.length > 0
+        ? categorySelect.selectedOptions[0].textContent.trim()
+        : '';
+
+    if (!email || !subject || !message) {
       setFeedback(t('feedback.missing'), 'err');
       return;
     }
 
-    const mailtoUrl = `mailto:${SUPPORT_EMAIL}?subject=${encodeURIComponent(
-      report.fullSubject
-    )}&body=${encodeURIComponent(report.body)}`;
-    setFeedback(t('feedback.mailto'), 'ok');
-    window.location.href = mailtoUrl;
-  });
-
-  copyBtn.addEventListener('click', async () => {
-    const report = buildSupportReport();
-    if (!report.subject || !report.message) {
-      setFeedback(t('feedback.missing'), 'err');
+    if (!emailInput.checkValidity()) {
+      setFeedback(t('feedback.invalidEmail'), 'err');
+      emailInput.focus();
       return;
     }
 
-    const text = `To: ${SUPPORT_EMAIL}\nSubject: ${report.fullSubject}\n\n${report.body}`;
+    const botcheck = form.querySelector('input[name="botcheck"]');
+    const payload = {
+      access_key: WEB3FORMS_ACCESS_KEY,
+      from_name: 'Rustbucket Run Support',
+      subject: `[Rustbucket Run] [${categoryLabel}] ${subject}`,
+      email,
+      replyto: email,
+      category: categoryLabel,
+      platform: platform || '-',
+      language: currentLang.toUpperCase(),
+      message,
+      botcheck: botcheck ? botcheck.checked : false,
+    };
+
+    submitBtn.disabled = true;
+    submitBtn.textContent = t('form.sending');
+    setFeedback(t('feedback.sending'), '');
+
     try {
-      await navigator.clipboard.writeText(text);
-      setFeedback(t('feedback.copied').replace('{email}', SUPPORT_EMAIL), 'ok');
+      const response = await fetch(WEB3FORMS_ENDPOINT, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          Accept: 'application/json',
+        },
+        body: JSON.stringify(payload),
+      });
+
+      const data = await response.json().catch(() => null);
+      if (response.ok && data && data.success) {
+        setFeedback(t('feedback.sent'), 'ok');
+        form.reset();
+      } else {
+        setFeedback(t('feedback.error'), 'err');
+      }
     } catch {
-      setFeedback(t('feedback.copyFail').replace('{email}', SUPPORT_EMAIL), 'err');
+      setFeedback(t('feedback.error'), 'err');
+    } finally {
+      submitBtn.disabled = false;
+      submitBtn.textContent = t('form.submit');
     }
   });
 }
 
 document.addEventListener('DOMContentLoaded', () => {
-  initSupportEmailLink();
   applyLanguage(getStoredLang());
 
   document.querySelectorAll('.lang-btn').forEach((btn) => {

@@ -433,7 +433,7 @@
               <summary data-i18n="faq.q6">Confidentialité et données personnelles</summary>
               <div class="faq-body">
                 <p data-i18n="faq.a6">
-                  Ce site de présentation et de support n'utilise aucun cookie publicitaire ni outil de pistage. Votre préférence de langue est simplement mémorisée localement dans votre navigateur. Les e-mails envoyés au support servent uniquement à répondre à votre demande d'assistance.
+                  Ce site de présentation et de support n'utilise aucun cookie publicitaire ni outil de pistage. Votre préférence de langue est mémorisée localement dans votre navigateur. Les messages envoyés via le formulaire de contact sont transmis de manière sécurisée via Web3Forms et servent uniquement à répondre à votre demande d'assistance.
                 </p>
               </div>
             </details>
@@ -448,22 +448,20 @@
             <p class="section-kicker" data-i18n="contact.kicker">ASSISTANCE JOUEURS</p>
             <h2 data-i18n="contact.title">Contacter le support</h2>
             <p class="section-desc" data-i18n="contact.desc">
-              Tu as trouvé un bug, un souci de connexion ou une question liée à Steam ? Écris-nous directement ou prépare un rapport ci-dessous.
+              Tu as trouvé un bug, un souci de connexion ou une question liée à Steam ? Envoie-nous un message directement via le formulaire ci-dessous.
             </p>
           </div>
 
           <div class="contact-grid">
             <aside class="contact-info">
               <div class="info-card">
-                <h3 data-i18n="contact.directTitle">E-mail de support officiel</h3>
+                <h3 data-i18n="contact.directTitle">Support sécurisé</h3>
                 <p data-i18n="contact.directDesc">
-                  Réponse par e-mail pour toute demande technique, bug ou retour joueur.
+                  Les messages envoyés via ce formulaire sont transmis directement à l'équipe de développement sans exposer d'adresse e-mail publiquement.
                 </p>
-                <a class="email-link" id="direct-email-link" href="mailto:support@tesana.com">
-                  support@tesana.com
-                </a>
+                <span class="support-badge" data-i18n="contact.badge">Envoi direct • Anti-spam actif</span>
                 <p class="response-note" data-i18n="contact.directNote">
-                  Astuce : si aucun client e-mail n'est configuré sur ton PC, utilise le bouton « Copier le rapport » dans le formulaire.
+                  Indique bien ton adresse e-mail dans le formulaire pour que nous puissions te répondre.
                 </p>
               </div>
 
@@ -477,7 +475,37 @@
               </div>
             </aside>
 
-            <form id="support-form" class="support-form" novalidate>
+            <form
+              id="support-form"
+              class="support-form"
+              action="https://api.web3forms.com/submit"
+              method="POST"
+              novalidate
+            >
+              <input type="hidden" name="access_key" value="5d18e203-bd69-4a6c-9abf-72db767e2417" />
+              <input type="hidden" name="from_name" value="Rustbucket Run Support" />
+              <input
+                type="checkbox"
+                name="botcheck"
+                style="display: none;"
+                tabindex="-1"
+                autocomplete="off"
+                aria-hidden="true"
+              />
+
+              <div class="field">
+                <label for="support-email" data-i18n="form.email">Ton adresse e-mail</label>
+                <input
+                  id="support-email"
+                  name="email"
+                  type="email"
+                  autocomplete="email"
+                  required
+                  placeholder="nom@exemple.com"
+                  data-i18n-placeholder="form.email.ph"
+                />
+              </div>
+
               <div class="form-row">
                 <div class="field">
                   <label for="support-category" data-i18n="form.category">Catégorie</label>
@@ -527,11 +555,8 @@
               </div>
 
               <div class="form-actions">
-                <button type="submit" class="btn btn-primary" data-i18n="form.sendEmail">
-                  Ouvrir mon client e-mail
-                </button>
-                <button type="button" id="copy-report-btn" class="btn btn-secondary" data-i18n="form.copy">
-                  Copier le rapport
+                <button type="submit" id="submit-btn" class="btn btn-primary" data-i18n="form.submit">
+                  Envoyer le message
                 </button>
               </div>
 
